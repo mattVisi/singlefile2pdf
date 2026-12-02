@@ -25,8 +25,30 @@ Menu, breadcrumb, pubblicità, commenti e navigazione vengono eliminati.
 ## Requisiti
 
 - Python 3.10+
-- `pip install -r requirements.txt`
 - (opzionale) chiave API Mistral nella variabile `MISTRAL_API_KEY`
+
+## Installazione
+
+Su Debian/Ubuntu e derive, `pip` rifiuta l'installazione system-wide
+(`error: externally-managed-environment`, PEP 668). Usa un ambiente virtuale:
+
+```bash
+git clone https://github.com/mattVisi/singlefile2pdf
+cd singlefile2pdf
+
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Alle esecuzioni successive basta riattivare il venv con `source .venv/bin/activate`
+prima di lanciare `convert.py`. In alternativa:
+
+- **Windows (PowerShell)**: `python -m venv .venv; .venv\Scripts\Activate.ps1`
+- **pipx** (per strumenti a riga di comando): `pipx install --editable .` richiede
+  un `pyproject.toml`; per questo progetto il venv è la via più semplice
+- **sconsigliato** `pip install --break-system-packages`: rischia di rompere i
+  pacchetti Python del sistema
 
 ## Uso
 
